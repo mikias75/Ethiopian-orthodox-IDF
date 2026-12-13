@@ -1,0 +1,1100 @@
+:root {
+  --gold: #E8C547;
+  --goldd: #F7D94C;
+  --deep-blue: linear-gradient(to top, rgba(140,145,150,0.95) 40%, rgba(140,145,150,0.15));
+  --cream: #FDF8F0;
+  --text: #2c2c2c;
+  --accent: #8B0000;
+  --green:linear-gradient(to top, rgba(140,145,150,0.95) 40%, rgba(140,145,150,0.15));
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #fff;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 50vh;
+  min-height: 420px;
+  overflow: hidden;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 0;
+  margin-bottom: 1.9rem !important;
+  padding: 0;              /* ← supprime tout padding hérité */
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;               
+  z-index: 1;
+  width: 100%;
+  padding: 2rem 1.2rem 1.2rem;
+  text-align: center;
+  color: white;
+  background: linear-gradient(to top, rgba(140,145,150,0.95) 40%, rgba(140,145,150,0.15));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-cross {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-bottom: 0.6rem;
+}
+
+.hero-overlay h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-top: 0.25rem;
+}
+
+.hero-address {
+  font-size: 0.88rem;
+  opacity: 0.85;
+  margin-top: 0.7rem;
+  border-top: 1px solid rgba(184,134,11,0.6);
+  padding-top: 0.5rem;
+  display: inline-block;
+}
+
+section:not(.hero) {
+  background: white;
+  border-radius: 12px;
+  padding: 1.3rem 1.1rem;
+  margin-bottom: 4rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+/* ===== NAVIGATION ===== */
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 0rem 0.8rem;
+  margin-bottom: 1rem;
+  background: #fff;
+}
+
+.section-nav a {
+  flex: 0 0 auto;                 /* largeur = contenu, pas d'étirement */
+  padding: 0.35rem 0.7rem;        /* padding réduit : bouton au plus près du texte */
+  background: #F7D94C;            /* doré plus clair */
+  border: none;
+  border-radius: 5px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.section-nav a:active,
+.section-nav a.active {
+  background: #C99700;            /* doré un peu plus soutenu quand actif */
+}
+
+/* ===== CONTENU ===== */
+main {
+  padding: 1rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+section {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 1.3rem 1.1rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border: 1px solid #E8C547;
+}
+
+h2,h3 {
+  font-size: 1.7rem;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+h2 .cross-small, h3 .cross-small {
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.highlight { color: var(--accent); font-weight: 700; }
+
+.muted { font-size: 0.88rem; color: #666; margin-top: 0.4rem; }
+
+/* Boutons */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 0.85rem;
+  margin-top: 0.8rem;
+  background: var(--gold);
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:active { background: #966d09; }
+
+.btn-green { background: var(--green); }
+
+/* Annonce */
+.announce-box {
+  background: #87CEEB;
+  border-left: 4px solid var(--gold);
+  padding: 0.9rem;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+
+.announce-box .date-big {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--deep-blue);
+}
+
+/* Cagnotte */
+/* #cagnotte + section {
+  background: #E3F4FA;
+} */
+
+.cagnotte-image {
+  display: block;
+  width: 100%;
+  max-width: 400px;        /* pour ne pas être trop large sur ordinateur */
+  height: auto;            /* garde les proportions */
+  margin: 0 auto 1rem;       /* 1rem au-dessus/en dessous, centré horizontalement */
+  border-radius: 10px;     /* coins arrondis, cohérents avec le reste */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);  /* légère ombre pour la détacher */
+}
+
+.progress-bar {
+  height: 16px;
+  background: #e8e0d0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0.7rem 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 42%;
+  background: linear-gradient(90deg, var(--gold), #d4a017);
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* ===== FRISE CHRONOLOGIQUE HORIZONTALE ===== */
+.next-events-intro p {
+  margin: 0;               /* aucune marge : les deux phrases sont collées */
+}
+
+.next-events-intro {
+  margin-bottom: 1rem;   /* espace sous le bloc muted, avant la frise */
+}
+
+.next-events-section {
+  padding-bottom: 0.5rem;
+}
+
+.next-events-scroll {
+  display: flex;
+  gap: 0.7rem;
+  overflow-x: auto;
+  padding: 0.3rem 0.2rem 0.8rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.next-events-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.next-events-scroll::-webkit-scrollbar-thumb {
+  background: #d8d0c0;
+  border-radius: 3px;
+}
+
+.next-event-card {
+  flex: 0 0 auto;
+  min-width: 120px;
+  max-width: 130px;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  scroll-snap-align: start;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* Couleurs identiques au calendrier */
+.next-event-card.feast-major {
+  background: #F2DC6B;
+  color: #fff;
+}
+
+.next-event-card.fast-major {
+  background: #C9B8E8;
+  color: #fff;
+}
+
+.next-event-date {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  opacity: 0.95;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.4);  /* trait de séparation */
+  padding-bottom: 0.4rem;                             /* espace entre le texte et le trait */
+  margin-bottom: 0.4rem;                              /* espace entre le trait et le nom */
+}
+
+.next-event-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Sur ordinateur : plus large, avec défilement aussi */
+@media (min-width: 768px) {
+  .next-event-card {
+    min-width: 180px;
+    max-width: 210px;
+  }
+}
+
+/* ===== CURSEUR DE NAVIGATION ===== */
+.next-events-slider-wrapper {
+  margin-top: 0.3rem;
+  padding: 0 0.2rem;
+}
+
+.next-events-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;                  /* piste plus fine */
+  border-radius: 2px;
+  background: #e8e0d0;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Poignée — WebKit (Chrome, Safari, Edge) */
+.next-events-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 60px;                  /* large sur la longueur */
+  height: 10px;                  /* fine sur la hauteur */
+  border-radius: 4px;           /* coins légèrement arrondis */
+  background: #F7D94C;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+
+/* Poignée — Firefox */
+.next-events-slider::-moz-range-thumb {
+  width: 24px;
+  height: 8px;
+  border-radius: 4px;
+  background: #E8C547;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+
+/* Piste remplie — Firefox */
+.next-events-slider::-moz-range-progress {
+  background: #E8C547;
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* Calendrier */
+.calendar-list { list-style: none; }
+
+.calendar-list li {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #f0e8d8;
+  align-items: center;
+}
+
+.calendar-list li:last-child { border-bottom: none; }
+
+.cal-date {
+  background: var(--deep-blue);
+  color: white;
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  text-align: center;
+  min-width: 60px;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.cal-date strong { display: block; font-size: 1.1rem; }
+
+.cal-desc { font-size: 0.9rem; }
+
+/* ===== MINI-CALENDRIER MENSUEL ===== */
+.cal-month-view {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.cal-month-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.cal-month-header span {
+  font-weight: 700;
+  color: var(--deep-blue);
+  font-size: 1rem;
+  background: #FFF8E7;
+  border: 1px solid #e8e0d0;
+  border-radius: 6px;
+  padding: 0.2rem 1.5rem;
+  min-width: 140px;
+  text-align: center;
+}
+
+.cal-month-header button {
+  background: #FFF8E7;
+  border: 1px solid #e8e0d0;
+  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  font-size: 1.2rem;
+  color: var(--deep-blue);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.cal-month-header button:active { background: #E8C547; color: #fff; }
+
+/* Légende */
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.75rem;
+  color: #555;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-fast-major { background: #8E7CC3; }
+.legend-fast-weekly { background: #87CEEB; }   /* était #C9B8E8 */
+.legend-feast-major { background: #E8C547; }
+.legend-feast-minor { background: #A8E6A1; }   /* était #F0D77B */
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 0.4rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #999;
+  text-align: center;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  border: 1px solid #e0d8c8;   /* ← le cadre englobant */
+  border-radius: 8px;          /* coins arrondis du cadre */
+  padding: 6px;                /* espace entre le cadre et les cases */
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: #fafafa;
+}
+
+.cal-day.empty { background: transparent; }
+
+/* Catégories */
+.cal-day.fast-major {
+  background: #8E7CC3;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cal-day.fast-weekly {
+  background: #87CEEB;      /* était #C9B8E8 */
+  color: #4a3a6a;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cal-day.feast-major {
+  background: #E8C547;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cal-day.feast-minor {
+  background: #A8E6A1;      /* était #F0D77B */
+  color: #5a4a1a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cal-day.selected {
+  outline: 3px solid var(--deep-blue);
+  outline-offset: -3px;
+}
+
+.cal-day.today {
+  outline: 2px solid var(--deep-blue);
+  outline-offset: -2px;
+}
+
+/* Détail */
+.cal-event-detail {
+  margin-top: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  background: #FFF8E7;
+  border-left: 3px solid #E8C547;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.cal-event-detail strong {
+  display: block;
+  color: var(--accent);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.2rem;
+}
+
+.event-type-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 10px;
+  margin-top: 0.3rem;
+  font-weight: 600;
+}
+
+.event-type-badge.fast { background: #8E7CC3; color: white; }
+.event-type-badge.feast { background: #E8C547; color: #333; }
+
+/* Message "aucune donnée" */
+.cal-no-data {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: #888;
+  font-size: 0.9rem;
+  font-style: italic;
+  background: #fafafa;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+
+/* ===== RÉCAPITULATIF CALENDRIER ===== */
+.cal-summary-list {
+  margin-top: 1rem;
+}
+
+.cal-summary {
+  margin-bottom: 0.6rem;
+  border: 1px solid #e8e0d0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.cal-summary summary {
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--deep-blue);
+  background: #FFF8E7;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cal-summary summary::-webkit-details-marker { display: none; }
+
+.cal-summary summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.1rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.cal-summary[open] summary::after { content: "−"; }
+.cal-summary[open] summary { border-bottom: 1px solid #e8e0d0; }
+
+.cal-summary-items {
+  list-style: none;
+  padding: 0.5rem 1rem;
+  margin: 0;
+}
+
+.cal-summary-items li {
+  font-size: 0.85rem;
+  line-height: 1.3;
+  padding: 0;
+  margin: 0;
+  color: #444;
+}
+
+.cal-summary-items li::before {
+  content: "— ";
+  color: #999;
+}
+
+/* Diapo */
+/* .video-placeholder {
+  background: #e8e0d0;
+  border-radius: 10px;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #777;
+  font-size: 0.9rem;
+} */
+
+.diapo-section {
+  padding: 0;                /* supprime le padding de la section pour que l'image touche les bords */
+  overflow: hidden;          /* garde les coins arrondis si l'image déborde */
+}
+
+.diapo-link {
+  position: relative;        /* conteneur de référence pour le texte en absolu */
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  border-radius: 12px;       /* arrondi appliqué au lien, pas à l'image seule */
+  overflow: hidden;          /* l'image ne dépasse pas des coins arrondis */
+}
+
+.diapo-cover {
+  display: block;
+  width: 100%;               /* occupe toute la largeur de la section */
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.2s;
+}
+
+.diapo-link:hover .diapo-cover,
+.diapo-link:active .diapo-cover {
+  transform: scale(1.02);
+}
+
+.diapo-texte {
+  position: absolute;        /* sort du flux, se superpose à l'image */
+  left: 0;
+  right: 0;
+  bottom: 0;                 /* collé en bas de l'image */
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: rgba(0, 0, 0, 0.55);  /* bande sombre semi-transparente pour la lisibilité */
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+/* Section enfants */
+.enfants-image {
+  display: block;
+  width: 100%;
+  max-width: 400px;        /* pour ne pas être trop large sur ordinateur */
+  height: auto;            /* garde les proportions */
+  margin : 0 auto 1rem;       /* 1rem au-dessus/en dessous, centré horizontalement */
+  border-radius: 10px;     /* coins arrondis, cohérents avec le reste */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);  /* légère ombre pour la détacher */
+}
+
+.kids-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+}
+
+.kids-card {
+  background: #FFF8E7;
+  border-radius: 10px;
+  padding: 0.8rem;
+  text-align: center;
+  font-size: 0.88rem;
+  border: 1px solid #f0e0c0;
+  text-decoration: none;   /* enlève le soulignement */
+  color: inherit;          /* garde la couleur du texte héritée */
+}
+
+.kids-card .emoji {
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.kids-card-icon {
+  width: 2.5rem;           /* même taille que l'emoji (1.6rem) */
+  height: 2.5rem;
+  display: block;
+  margin: 0 auto 0.3rem;
+  object-fit: contain;
+}
+
+/* Adhérents */
+.form-field {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fafafa;
+}
+
+/* Dirigeants */
+.leader {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #f0e8d8;
+}
+
+.leader:last-child { border-bottom: none; }
+
+.leader-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--deep-blue);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.leader-info { font-size: 0.9rem; }
+
+.leader-info strong { color: var(--deep-blue); }
+
+.leader-info a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Règles */
+.rules-list {
+  list-style: none;
+  counter-reset: rule;
+}
+
+.rules-list li {
+  counter-increment: rule;
+  padding: 0.6rem 0 0.6rem 2.2rem;
+  position: relative;
+  font-size: 0.92rem;
+  border-bottom: 1px dashed #f0e8d8;
+}
+
+.rules-list li::before {
+  content: "✠";
+  position: absolute;
+  left: 0.4rem;
+  top: 0.6rem;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.rules-details {
+  margin-bottom: 0.8rem;
+  border: 1px solid #e8e0d0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.rules-details:last-child {
+  margin-bottom: 0;
+}
+
+.rules-details summary {
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--deep-blue);
+  background: rgba(140,145,150,0.15);
+  cursor: pointer;
+  list-style: none;          /* supprime le triangle par défaut sur certains navigateurs */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rules-details summary::-webkit-details-marker {
+  display: none;             /* supprime le triangle sur Safari/Chrome */
+}
+
+.rules-details summary::after {
+  content: "+";              /* symbole + quand c'est fermé */
+  font-size: 1.2rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.rules-details[open] summary::after {
+  content: "−";              /* symbole − quand c'est ouvert */
+}
+
+.rules-details[open] summary {
+  border-bottom: 1px solid #e8e0d0;
+}
+
+.rules-details .rules-list {
+  padding: 0.5rem 1rem 0.8rem;
+}
+
+/* Pied de page */
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.8rem;
+  color: #777;
+  border-top: 1px solid #e0d8c8;
+  margin-top: 1rem;
+}
+
+/* ===== VERSION ORDINATEUR ===== */
+@media (min-width: 768px) {
+  .hero-overlay { padding: 3rem 2rem; }
+  .hero-overlay h1 { font-size: 2.2rem; }
+  .hero-subtitle { font-size: 1.15rem; }
+  .hero-address { font-size: 1rem; }
+  .hero-cross { width: 64px; height: 64px; }
+  .section-nav { justify-content: center; }
+  .section-nav a { font-size: 0.9rem; padding: 0.5rem 1.1rem; }
+  main { padding: 1.5rem; }
+  section:not(.hero) { padding: 1.6rem 1.4rem; }
+  .kids-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+
+
+
+
+
+
+
+
+/* ===== PAGE D'ACCUEIL ===== */
+.home-page {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Image de fond plein écran, fixe */
+.home-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.home-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+
+/* Contenu par-dessus */
+.home-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+/* En-tête */
+.home-header {
+  text-align: center;
+  color: #E8C547;
+  margin-bottom: 2rem;
+  -webkit-text-stroke: 0.3px #000;           /* contour noir de 1px */
+}
+
+.home-cross {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  margin-bottom: 0.6rem;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+}
+
+.home-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+
+}
+
+.home-header p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-top: 0.4rem;
+  color: #E8C547;                       /* ← doré */
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+/* Cartes génériques (annonce, cagnotte) */
+.home-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  padding: 1.3rem 1.2rem;
+  margin-bottom: 0.2rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  backdrop-filter: blur(4px);
+}
+
+.home-card h2 {
+  font-size: 1.15rem;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Annonce */
+.home-announce-item {
+  background: #FFF8E7;
+  border: 1px solid #e8e0d0;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid #e8e0d0;   /* remplace l’ancien trait pointillé */
+}
+
+.home-announce-item:last-child {
+  margin-bottom: 0;      /* pas d’espace après le dernier */
+}
+
+.home-announce-item:first-child { 
+ padding-top: 0; 
+}
+
+.home-announce-date {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+.home-announce-church {
+  font-weight: 600;
+  color: var(--deep-blue);
+  font-size: 0.95rem;
+  margin-top: 0.15rem;
+}
+.home-announce-time {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Cagnotte */
+.home-cagnotte p {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Grille des églises */
+.home-churches-section {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  text-align: center;
+}
+
+
+.home-churches-title {
+  color: white;
+  font-size: 1.25rem;
+  text-align: center;
+  margin: 0rem 0 1rem;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  justify-content: center;
+  background: var(--goldd);   /* bleu profond semi-transparent */
+  padding: 0.25rem 4.5rem;
+  border-radius: 5px;
+  display: inline-block;                 /* pour que le fond épouse le texte */
+  width: auto;
+}
+
+.home-churches-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* 2 par ligne */
+  gap: 1rem;
+}
+
+.church-card {
+  display: block;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+  backdrop-filter: blur(4px);
+}
+
+.church-card:active {
+  transform: scale(0.98);
+}
+
+.church-card-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+
+.church-card-body {
+  padding: 0.8rem 0.9rem 1rem;
+}
+
+.church-card-body h3 {
+  font-size: 0.95rem;
+  color: var(--deep-blue);
+  margin-bottom: 0.4rem;
+  line-height: 1.25;
+}
+
+.church-card-address {
+  font-size: 0.78rem;
+  color: #555;
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+
+.church-card-info {
+  font-size: 0.75rem;
+  color: #777;
+  margin: 0.15rem 0;
+}
+
+/* Footer */
+.home-footer {
+  text-align: center;
+  color: rgba(255,255,255,0.85);
+  font-size: 0.8rem;
+  margin-top: 2rem;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+/* ===== ORDINATEUR ===== */
+@media (min-width: 768px) {
+  .home-content { padding: 3rem 1.5rem 4rem; }
+  .home-header h1 { font-size: 2.2rem; }
+  .home-header p { font-size: 1.05rem; }
+  .home-cross { width: 72px; height: 72px; }
+  .home-churches-grid { gap: 1.5rem; }
+  .church-card-img { height: 180px; }
+  .church-card-body h3 { font-size: 1.1rem; }
+  .church-card-address { font-size: 0.85rem; }
+  .church-card-info { font-size: 0.82rem; }
+  .church-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+}
